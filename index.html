@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zorgstart als Beddenhuis-Accelerator — Visueel Schema</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.14);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --brand:#5dd6ff;
+      --brand2:#7c5cff;
+      --accent:#ffd166;
+      --good:#48d597;
+      --bad:#ff6b6b;
+
+      --r:18px;
+      --shadow:0 14px 50px rgba(0,0,0,.45);
+      --shadow2:0 10px 30px rgba(0,0,0,.35);
+      --grid:rgba(255,255,255,.06);
+      --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+      --sans:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1100px 700px at 15% 5%, rgba(93,214,255,.18), transparent 60%),
+        radial-gradient(900px 650px at 85% 12%, rgba(124,92,255,.20), transparent 62%),
+        radial-gradient(900px 700px at 30% 90%, rgba(255,209,102,.10), transparent 60%),
+        linear-gradient(180deg, #070b14 0%, var(--bg) 40%, #070b14 100%);
+      overflow-x:hidden;
+    }
+    .grid{
+      position:fixed; inset:0;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image: radial-gradient(closest-side at 50% 35%, rgba(0,0,0,.65), transparent 85%);
+      pointer-events:none;
+      opacity:.55;
+    }
+    .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 80px}
+    header{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+    .hero{display:flex;flex-direction:column;gap:10px;max-width:780px}
+    .pill{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:8px 12px;border:1px solid var(--stroke);
+      background:rgba(255,255,255,.04);border-radius:999px;width:fit-content;
+      backdrop-filter:blur(10px);box-shadow:var(--shadow2)
+    }
+    .dot{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 0 0 6px rgba(93,214,255,.12)}
+    h1{margin:0;font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.02em;line-height:1.06}
+    .sub{margin:0;color:var(--muted);font-size:16px;line-height:1.45}
+    .top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .btn{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      padding:10px 12px;border-radius:12px;cursor:pointer;
+      transition:transform .15s ease,background .15s ease,border-color .15s ease;
+      box-shadow:var(--shadow2);
+      font-weight:600;letter-spacing:.01em
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.08);border-color:rgba(93,214,255,.35)}
+    .btn:active{transform:translateY(0) scale(.99)}
+    .kbd{
+      font-family:var(--mono);font-size:12px;opacity:.85;padding:2px 8px;border-radius:10px;
+      border:1px solid var(--stroke);background:rgba(0,0,0,.18)
+    }
+
+    .panel{
+      border:1px solid var(--stroke);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+      margin-top:16px;
+    }
+    .panel .head{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+    }
+    .title{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+    .badge{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.05);color:var(--muted)}
+    .legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+    .leg{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.09);padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.10)}
+    .swatch{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.22);outline:1px solid rgba(255,255,255,.10)}
+    .swatch.brand{background:linear-gradient(135deg,var(--brand),var(--brand2))}
+    .swatch.accent{background:linear-gradient(135deg,var(--accent),#ff9f1c)}
+    .swatch.good{background:linear-gradient(135deg,var(--good),#20c997)}
+    .swatch.bad{background:linear-gradient(135deg,var(--bad),#ff3b3b)}
+
+    .diagram{padding:14px}
+    .grid2{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:980px){.grid2{grid-template-columns:1fr 1fr}}
+
+    .flow{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:14px;
+      background:rgba(0,0,0,.12);
+      position:relative;
+      overflow:hidden;
+      min-height:420px;
+    }
+    .flow::before{
+      content:"";
+      position:absolute; inset:-80px;
+      background: radial-gradient(closest-side at 20% 15%, rgba(93,214,255,.10), transparent 55%),
+                  radial-gradient(closest-side at 75% 35%, rgba(124,92,255,.12), transparent 60%);
+      opacity:.9; pointer-events:none;
+    }
+    .flow h3{
+      margin:0 0 10px 0;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-size:16px;letter-spacing:-.01em;
+      position:relative;z-index:1;
+    }
+    .mini{font-size:12px;color:var(--muted);font-weight:600;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .mini .tag{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);padding:4px 8px;border-radius:999px}
+
+    .nodes{display:grid;grid-template-columns:1fr;gap:10px;position:relative;z-index:1}
+    .node{
+      border-radius:14px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      padding:12px;
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+      display:flex;gap:12px;align-items:flex-start;
+      transition:transform .18s ease,border-color .18s ease,background .18s ease;
+      cursor:default;
+    }
+    .node:hover{transform:translateY(-2px);border-color:rgba(93,214,255,.38);background:rgba(255,255,255,.085)}
+    .node b{display:block;font-size:14px;letter-spacing:-.01em;margin-bottom:3px}
+    .node p{margin:0;color:var(--muted);font-size:13px;line-height:1.35}
+
+    .icon{
+      width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+      background:rgba(93,214,255,.12);border:1px solid rgba(93,214,255,.22);flex:0 0 auto;
+    }
+    .icon svg{width:18px;height:18px;opacity:.95}
+    .icon.purple{background:rgba(124,92,255,.14);border-color:rgba(124,92,255,.25)}
+    .icon.amber{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.26)}
+    .icon.good{background:rgba(72,213,151,.14);border-color:rgba(72,213,151,.26)}
+    .icon.bad{background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.26)}
+
+    .arrowDown{height:18px;display:grid;place-items:center;opacity:.75;z-index:1}
+    .arrowDown svg{width:16px;height:16px;animation:bob 1.6s ease-in-out infinite}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+    /* STOPPERS (the new part) */
+    .stoppers{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px dashed rgba(255,255,255,.14);
+      position:relative;
+      z-index:1;
+    }
+    .stoppers .cap{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .stoppers .cap b{
+      display:flex;align-items:center;gap:10px;
+      font-size:13px;letter-spacing:-.01em
+    }
+    .stoppers .cap .hint{
+      font-size:12px;color:var(--muted);
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.12);
+      padding:4px 8px;border-radius:999px
+    }
+    .stopgrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+    @media(min-width:980px){
+      .stopgrid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+    }
+    .stop{
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      padding:10px 10px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.20);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      cursor: default;
+      position:relative;
+      overflow:hidden;
+      min-height: 104px;
+    }
+    .stop::before{
+      content:"";
+      position:absolute; inset:-40px;
+      background: radial-gradient(closest-side at 20% 20%, rgba(255,107,107,.16), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .stop:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,107,107,.40);
+      background: rgba(255,255,255,.07);
+    }
+    .stop h4{ margin:0 0 6px; font-size: 13px; letter-spacing:-.01em; }
+    .stop p{ margin:0; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+    .stop .label{
+      position:absolute; top:10px; right:10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.14);
+      color: rgba(255,255,255,.80);
+      opacity:.9;
+    }
+    .stop.med::before{ background: radial-gradient(closest-side at 20% 20%, rgba(255,209,102,.18), transparent 60%); }
+    .stop.hosp::before{ background: radial-gradient(closest-side at 20% 20%, rgba(124,92,255,.18), transparent 60%); }
+    .stop.home::before{ background: radial-gradient(closest-side at 20% 20%, rgba(93,214,255,.18), transparent 60%); }
+    .stop.med:hover{ border-color: rgba(255,209,102,.45); }
+    .stop.hosp:hover{ border-color: rgba(124,92,255,.45); }
+    .stop.home:hover{ border-color: rgba(93,214,255,.45); }
+
+    /* Focus mode */
+    .focus .node, .focus .stop{ opacity:.50; filter: saturate(.9); }
+    .focus .node.active, .focus .stop.active{ opacity:1; filter:none; }
+
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease, transform .5s ease;}
+    .reveal.in{opacity:1;transform:translateY(0);}
+  </style>
+</head>
+
+<body>
+  <div class="grid" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="hero reveal">
+        <div class="pill">
+          <span class="dot"></span>
+          <span><b>Zorgstart</b> als Beddenhuis-Accelerator</span>
+          <span class="kbd">schema</span>
+        </div>
+        <h1>Ontslag is een ketenbeslissing</h1>
+        <p class="sub">
+          Niet alleen specialist of ziekenhuisorganisatie, maar ook <b>thuisorganisatie</b> (mantelzorg, hulpmiddelen, capaciteit).
+          Zorgstart maakt die keten <b>vroeg zichtbaar</b> en <b>vooraf uitvoerbaar</b>.
+        </p>
+      </div>
+
+      <div class="top-actions reveal">
+        <button class="btn" id="toggleFocus">Focus mode</button>
+        <button class="btn" id="reset">Reset highlight</button>
+        <span class="kbd">Klik op stap of stopper</span>
+      </div>
+    </header>
+
+    <section class="panel reveal">
+      <div class="head">
+        <div class="title">
+          <span class="swatch brand"></span>
+          <span>Procesflow</span>
+          <span class="badge">klassiek vs Zorgstart</span>
+        </div>
+        <div class="legend">
+          <span class="leg"><span class="swatch"></span> Stap</span>
+          <span class="leg"><span class="swatch brand"></span> Orkestratie</span>
+          <span class="leg"><span class="swatch.accent swatch"></span> Beslismoment</span>
+          <span class="leg"><span class="swatch bad"></span> Stoppers</span>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <div class="grid2">
+
+          <!-- KLASSIEK -->
+          <div class="flow" data-flow="classic">
+            <h3>
+              <span>📍 Klassiek model</span>
+              <span class="mini">
+                <span class="tag">reactief</span>
+                <span class="tag">stoppers duiken laat op</span>
+              </span>
+            </h3>
+
+            <div class="nodes">
+              <div class="node" data-key="c1">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 7v10M7 12h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <b>Medisch “bijna” stabiel</b>
+                  <p>Ontslag wordt overwogen, maar uitvoerbaarheid is nog onzeker.</p>
+                </div>
+              </div>
+
+              <div class="arrowDown" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M7 14l5 5 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="node" data-key="c2">
+                <div class="icon amber">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l9 18H3L12 2z" stroke="white" stroke-width="2"/><path d="M12 9v4" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M12 17h.01" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <b>Ontslagbeslissing (specialist)</b>
+                  <p>Valt vaak pas laat, onder invloed van planning, consulten, weekenddruk en persoonlijkheid.</p>
+                </div>
+              </div>
+
+              <div class="arrowDown" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M7 14l5 5 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="node" data-key="c3">
+                <div class="icon purple">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="white" stroke-width="2"/><path d="M7 8h10M7 12h10M7 16h7" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <b>Opstart externe organisatie</b>
+                  <p>Sociale dienst + team moeten “nu nog” thuiszorg, hulpmiddelen, mantelzorg, vervoer regelen.</p>
+                </div>
+              </div>
+
+              <div class="arrowDown" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M7 14l5 5 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="node" data-key="c4">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M7 4v6M17 4v6M6 12h5M6 16h8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <b>Taken gepubliceerd → wachten op invulling</b>
+                  <p>Onzekerheid in capaciteit → niet-medische ligdagen en beddruk.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- STOPPERS -->
+            <div class="stoppers">
+              <div class="cap">
+                <b>🚫 Drie stoppers die ontslag kunnen blokkeren</b>
+                <span class="hint">in klassiek model komen ze vaak te laat in beeld</span>
+              </div>
+              <div class="stopgrid">
+                <div class="stop med" data-key="s-med">
+                  <span class="label">MED</span>
+                  <h4>Medisch & specialist</h4>
+                  <p>Onzekerheid, risico-aversie, timing consult/OK, “nog 1 nacht”.</p>
+                </div>
+                <div class="stop hosp" data-key="s-hosp">
+                  <span class="label">HOSP</span>
+                  <h4>Ziekenhuisorganisatie</h4>
+                  <p>Weekenddruk, transport, interne capaciteit, administratieve doorlooptijd.</p>
+                </div>
+                <div class="stop home" data-key="s-home">
+                  <span class="label">THUIS</span>
+                  <h4>Thuisorganisatie / eerstelijn</h4>
+                  <p>Geen mantelzorg, geen hulpmiddelen, geen capaciteit (thuisvpk/kine), woning niet klaar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZORGSTART -->
+          <div class="flow" data-flow="zorgstart">
+            <h3>
+              <span>🚀 Zorgstart-model</span>
+              <span class="mini">
+                <span class="tag">proactief</span>
+                <span class="tag">stoppers vroeg afvangen</span>
+              </span>
+            </h3>
+
+            <div class="nodes">
+              <div class="node" data-key="z1">
+                <div class="icon good">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M6 12l4 4 8-9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                  <b>Opname (dag 1) → ketenrisico in kaart</b>
+                  <p>Niet alleen medisch, maar ook thuiscontext, hulpmiddelen, mantelzorg en capaciteit.</p>
+                </div>
+              </div>
+
+              <div class="arrowDown" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M7 14l5 5 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="node" data-key="z2">
+                <div class="icon purple">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6M8 7h8" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M5 10h14v11H5z" stroke="white" stroke-width="2"/></svg>
+                </div>
+                <div>
+                  <b>Voorlopige discharge-planning (keten)</b>
+                  <p>Welke discipline + hulpmiddelen + mantelzorg + timing zijn nodig om ontslag uitvoerbaar te maken?</p>
+                </div>
+              </div>
+
+              <div class="arrowDown" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M7 14l5 5 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="node" data-key="z3">
+                <div class="icon">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="white" stroke-width="2"/><path d="M7 9h10M7 13h10M7 17h7" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <b>AI vertaalt → takenpakket met evidence</b>
+                  <p>Gestructureerd voorstel + bronverwijzingen → snel reviewen en bijsturen.</p>
+                </div>
+              </div>
+
+              <div class="arrowDown" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M7 14l5 5 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="node" data-key="z4">
+                <div class="icon good">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M7 7h10v10H7z" stroke="white" stroke-width="2"/><path d="M4 12h3M17 12h3" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M12 4v3M12 17v3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <b>Capaciteitsmatching & thuisorganisatie</b>
+                  <p>Niet enkel posten: ook mantelzorg/hulpmiddelen/transport en beschikbaarheid vóór ontslag rond krijgen.</p>
+                </div>
+              </div>
+
+              <div class="arrowDown" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M7 14l5 5 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="node" data-key="z5">
+                <div class="icon amber">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l9 18H3L12 2z" stroke="white" stroke-width="2"/><path d="M12 10v4" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M12 17h.01" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <b>Ontslagmoment = uitvoeringsmoment</b>
+                  <p>Specialist kan beslissen wanneer de keten “groen” staat → minder niet-medische ligdagen.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- STOPPERS (reframed as "preempted") -->
+            <div class="stoppers">
+              <div class="cap">
+                <b>✅ Dezelfde 3 stoppers — maar nu vooraf gestuurd</b>
+                <span class="hint">van “laat probleem” naar “vroeg opgelost”</span>
+              </div>
+              <div class="stopgrid">
+                <div class="stop med" data-key="p-med">
+                  <span class="label">MED</span>
+                  <h4>Medisch & specialist</h4>
+                  <p>Discharge readiness wordt ondersteund met overzicht, planning en duidelijke triggers.</p>
+                </div>
+                <div class="stop hosp" data-key="p-hosp">
+                  <span class="label">HOSP</span>
+                  <h4>Ziekenhuisorganisatie</h4>
+                  <p>Proces wordt planbaar: timing, transport, administratie, weekend-voorbereiding.</p>
+                </div>
+                <div class="stop home" data-key="p-home">
+                  <span class="label">THUIS</span>
+                  <h4>Thuisorganisatie / eerstelijn</h4>
+                  <p>Capaciteit + hulpmiddelen + mantelzorg worden vroeg “vastgeklikt”.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /grid2 -->
+      </div><!-- /diagram -->
+    </section>
+  </div>
+
+  <script>
+    // Scroll reveal
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Focus mode
+    const toggleFocusBtn = document.getElementById('toggleFocus');
+    const resetBtn = document.getElementById('reset');
+
+    toggleFocusBtn.addEventListener('click', () => {
+      document.body.classList.toggle('focus');
+    });
+
+    function clearActive(){
+      document.querySelectorAll('.node.active, .stop.active').forEach(el => el.classList.remove('active'));
+    }
+    resetBtn.addEventListener('click', clearActive);
+
+    // Linking clicks (simple: click on stoppers highlights the related nodes)
+    const stopperLinks = {
+      "s-med": ["c2","z5"],
+      "s-hosp": ["c3","z2"],
+      "s-home": ["c3","z4"],
+      "p-med": ["z1","z5"],
+      "p-hosp": ["z2","z5"],
+      "p-home": ["z1","z4"]
+    };
+
+    document.querySelectorAll('.node').forEach(node => {
+      node.addEventListener('click', () => {
+        clearActive();
+        node.classList.add('active');
+        if(!document.body.classList.contains('focus')){
+          node.animate([{transform:'translateY(-2px)'},{transform:'translateY(0px)'}], {duration:220, easing:'ease-out'});
+        }
+      });
+    });
+
+    document.querySelectorAll('.stop').forEach(stop => {
+      stop.addEventListener('click', () => {
+        clearActive();
+        stop.classList.add('active');
+        (stopperLinks[stop.dataset.key] || []).forEach(k => {
+          const n = document.querySelector(`.node[data-key="${k}"]`);
+          if(n) n.classList.add('active');
+        });
+        if(!document.body.classList.contains('focus')){
+          stop.animate([{transform:'translateY(-2px)'},{transform:'translateY(0px)'}], {duration:220, easing:'ease-out'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
